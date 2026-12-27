@@ -1,0 +1,24 @@
+Didactic AI Tools
+Copyright (C) 2026 Aero-by-AI
+https://github.com/Aero-by-AI/Didactic-AI-Tools-Learn-AI
+
+Licensed under the MIT License. See LICENSE.
+
+The files in data/ also hold short excerpts of works by others, used as
+examples. They keep their own licenses:
+
+data/tower.js
+  Small blocks of the weights of Qwen3-4B-Instruct-2507 (Qwen, Apache-2.0),
+  from the GGUF file made by Unsloth. The blocks were rescaled to 16 bits.
+
+data/layers.js
+  Six passages of the MATH dataset (Hendrycks et al., MIT).
+  Five passages of up to 260 characters of Python source code:
+    setuptools _distutils/version.py          MIT
+    Twisted twisted/trial/runner.py           MIT
+    cloud-init sources/DataSourceNWCS.py      Apache-2.0 (dual: GPL-3 or Apache-2.0)
+    Pillow PIL/ImageDraw.py                   MIT-CMU (HPND)
+    PyYAML yaml/scanner.py                    MIT
+
+License texts: https://opensource.org/licenses/MIT
+               https://www.apache.org/licenses/LICENSE-2.0

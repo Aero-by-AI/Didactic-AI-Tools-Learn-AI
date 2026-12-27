@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-pt="Tensores">Tensors</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="room">
+<div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas>
+<header><a class="btn" href="index.html" data-pt="Início">Home</a><div><h1 id="name" data-pt="Tensores">Tensors</h1><p id="sub"></p></div><button id="lang"></button></header>
+<div class="foot"><label id="lopen"><span data-pt="Separar camadas">Spread layers</span> <input type="range" id="open" min="0" max="100" value="12"></label><button id="up" data-pt="Camada +">Layer +</button><button id="down" data-pt="Camada −">Layer −</button><button id="back" hidden></button><span id="say" aria-live="polite"></span></div></div>
+<aside>
+<section class="quest" id="quest"></section>
+<section id="card"></section>
+<section><h3 data-pt="Famílias">Families</h3><div class="keys" id="keys"></div></section>
+<section><h3 data-pt="Abrir um modelo">Open a model</h3><p class="note" data-pt="Arquivo GGUF do seu computador; se vier em partes, selecione todas. Nada é enviado: a página lê só o cabeçalho e o trecho pedido.">A GGUF file from your computer; if it comes in parts, select all of them. Nothing is uploaded: the page reads only the header and the block you ask for.</p>
+<div class="row"><button class="go" id="pick" data-pt="Escolher arquivo">Choose file</button><button id="demo" hidden data-pt="Voltar ao exemplo">Back to the example</button></div><input type="file" id="file" accept=".gguf" multiple hidden><p class="err" id="err" role="alert" hidden></p></section>
+<p class="note" data-pt="O volume de cada bloco é proporcional aos bytes do tensor no arquivo. Os cubos pequenos são tensores que não apareceriam nessa escala e estão ampliados.">The volume of each block is proportional to the bytes of the tensor in the file. The small cubes are tensors that would not be visible at this scale, so they are enlarged.</p>
+</aside></div>
+<script src="data/tower.js"></script><script src="js/lang.js"></script><script src="js/g3d.js"></script><script src="js/gguf.js"></script><script src="js/quest.js"></script><script src="js/tower.js"></script></body></html>
