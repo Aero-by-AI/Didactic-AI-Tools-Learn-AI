@@ -10,15 +10,15 @@
     const s = h >> 15 ? -1 : 1, e = h >> 10 & 31, m = h & 1023;
     return e === 0 ? s * m * 2 ** -24 : e === 31 ? (m ? NaN : s * Infinity) : s * (1 + m / 1024) * 2 ** (e - 15);
   }
-  function parse(buf, size) {
-    const d = new DataView(buf); let p = 0;
+  function parse(buf, size, texts) {
+    const d = new DataView(buf); let p = 0, key = '';
     const need = n => { if (p + n > buf.byteLength) throw new RangeError('short'); };
     const u32 = () => { need(4); p += 4; return d.getUint32(p - 4, true); };
     const u64 = () => { need(8); p += 8; return Number(d.getBigUint64(p - 8, true)); };
     const str = () => { const n = u64(); need(n); p += n; return td.decode(new Uint8Array(buf, p - n, n)); };
     const val = t => {
       if (t === 8) return str();
-      if (t === 9) { const it = u32(), n = u64(); if (SZ[it]) { need(SZ[it] * n); if (n > 4096) p += SZ[it] * n; else { const list = []; for (let i = 0; i < n; i++) list.push(val(it)); return { count: n, list }; } } else for (let i = 0; i < n; i++) val(it); return { count: n }; }
+      if (t === 9) { const it = u32(), n = u64(); if (SZ[it]) { need(SZ[it] * n); if (n > 4096) p += SZ[it] * n; else { const list = []; for (let i = 0; i < n; i++) list.push(val(it)); return { count: n, list }; } } else { const list = []; for (let i = 0; i < n; i++) { const v = val(it); if (key === texts) list.push(v); } if (key === texts) return { count: n, list }; } return { count: n }; }
       if (!SZ[t]) throw new Error(TXT`This file has a field this page does not know.`);
       need(SZ[t]); const q = p; p += SZ[t];
       return [() => d.getUint8(q), () => d.getInt8(q), () => d.getUint16(q, true), () => d.getInt16(q, true), () => d.getUint32(q, true), () => d.getInt32(q, true), () => d.getFloat32(q, true), () => !!d.getUint8(q), 0, 0, () => Number(d.getBigUint64(q, true)), () => Number(d.getBigInt64(q, true)), () => d.getFloat64(q, true)][t]();
@@ -26,7 +26,7 @@
     if (u32() !== 0x46554747) throw new Error(TXT`This file is not a GGUF.`);
     if (u32() < 2) throw new Error(TXT`This GGUF version is too old.`);
     const nt = u64(), nk = u64(), meta = {}, ts = [];
-    for (let i = 0; i < nk; i++) { const k = str(); meta[k] = val(u32()); }
+    for (let i = 0; i < nk; i++) { const k = key = str(); meta[k] = val(u32()); }
     for (let i = 0; i < nt; i++) { const name = str(), nd = u32(), dims = []; for (let j = 0; j < nd; j++) dims.push(u64()); ts.push({ name, dims, t: u32(), off: u64() }); }
     const al = meta['general.alignment'] || 32, base = Math.ceil(p / al) * al;
     const byOff = [...ts].sort((a, b) => a.off - b.off);
@@ -36,10 +36,11 @@
     });
     return { meta, tensors: ts };
   }
-  async function open(file) {
+  /* texts: the name of one list of texts to keep, such as the vocabulary */
+  async function open(file, texts) {
     for (let n = 4 << 20; ; n *= 2) {
       const buf = await file.slice(0, Math.min(n, file.size)).arrayBuffer();
-      try { const r = parse(buf, file.size); r.tensors.forEach(t => t.file = file); return r; }
+      try { const r = parse(buf, file.size, texts); r.tensors.forEach(t => t.file = file); return r; }
       catch (e) {
         if (!(e instanceof RangeError)) throw e;
         if (n >= file.size) throw new Error(TXT`The file seems to be incomplete.`);
@@ -86,5 +87,12 @@
     if (buf.byteLength !== (b1 - b0) * b) throw new Error(TXT`The file seems to be incomplete.`);
     return decode(t.type, buf).slice(ini - b0 * e, ini - b0 * e + n);
   }
-  root.GGUF = { open, numbers, decode, readable: t => READ.includes(t.type) };
+  /* the tokens as normal text; gpt2 vocabularies write each byte as one visible letter, others use ▁ for the space */
+  function plain(list) {
+    if (list.filter(t => t[0] === '▁').length > list.filter(t => t[0] === 'Ġ').length) return list.map(t => t.replace(/▁/g, ' '));
+    const U = {}, strict = new TextDecoder('utf-8', { fatal: true }); let n = 0;
+    for (let b = 0; b < 256; b++) U[String.fromCharCode(b > 32 && b < 127 || b > 160 && b !== 173 ? b : 256 + n++)] = b;
+    return list.map(t => { const v = []; for (const c of t) { if (!(c in U)) return null; v.push(U[c]); } try { return strict.decode(new Uint8Array(v)); } catch (e) { return null; } });
+  }
+  root.GGUF = { open, numbers, plain, decode, readable: t => READ.includes(t.type) };
 })(typeof window === 'undefined' ? globalThis : window);
