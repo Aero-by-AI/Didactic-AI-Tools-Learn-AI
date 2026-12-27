@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Aero-by-AI"><title data-t>Switch off a head</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="heads">
+<nav class="bar"><a class="brand" href="index.html"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="12" width="5" height="9" rx="1.5" fill="#5aa9ff"/><rect x="8.5" y="1" width="5" height="20" rx="1.5" fill="#6fe0b4"/><rect x="16" y="7" width="5" height="14" rx="1.5" fill="#ffa940"/></svg>Learn AI</a><div class="tabs"><a href="words.html" data-t>Words</a><a href="attention.html" data-t>Attention</a><a href="heads.html" aria-current="page" data-t>Switch off a head</a><a href="tower.html" data-t>Tensors</a><a href="lens.html" data-t>Layer by layer reading</a></div><select id="lang" aria-label="Language"></select></nav>
+<div class="room">
+<div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas>
+<header><div><h1 data-t>Switch off a head</h1><p data-t>Click a head to switch it off and see what changes in the answer.</p></div></header>
+<div class="foot"><button id="on" data-t>All heads on</button><span class="key"><i style="background:#ffa940"></i><span data-t>head off, or chance fell</span></span><span class="key"><i style="background:#5aa9ff"></i><span data-t>what the head read, or chance rose</span></span></div></div>
+<aside>
+<section class="quest" id="quest"></section>
+<section><p class="lab" data-t>Heads of layer 39</p><div class="heads" id="board"></div><p class="note" data-t>Blue bar: how much the answer changed without that head.</p></section>
+<section id="card"></section>
+<details><summary data-t>Notes and limits</summary><p class="note" data-t>The sentence is in Portuguese: “Maria put the key in the drawer and João put the book on the shelf. The key is in the”. “gav” + “eta” is drawer; “est” + “ante” is shelf.</p><p class="note" data-t>Measured in Qwen4-35B-A3B, always taking the most likely token. The head was switched off in the engine, at every token, one head at a time; no weight was changed. Repeating with nothing off gave exactly the same numbers. This is one sentence and one layer: it does not say what each head does in general.</p></details>
+</aside></div>
+<script src="data/heads.js"></script><script src="js/lang.js"></script><script src="js/g3d.js"></script><script src="js/credits.js"></script><script src="js/quest.js"></script><script src="js/heads.js"></script></body></html>

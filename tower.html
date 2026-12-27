@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Aero-by-AI"><title data-t>Tensors</title><link rel="stylesheet" href="style.css"></head>
-<body data-page="tower"><div class="room">
+<body data-page="tower">
+<nav class="bar"><a class="brand" href="index.html"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="12" width="5" height="9" rx="1.5" fill="#5aa9ff"/><rect x="8.5" y="1" width="5" height="20" rx="1.5" fill="#6fe0b4"/><rect x="16" y="7" width="5" height="14" rx="1.5" fill="#ffa940"/></svg>Learn AI</a><div class="tabs"><a href="words.html" data-t>Words</a><a href="attention.html" data-t>Attention</a><a href="heads.html" data-t>Switch off a head</a><a href="tower.html" aria-current="page" data-t>Tensors</a><a href="lens.html" data-t>Layer by layer reading</a></div><select id="lang" aria-label="Language"></select></nav>
+<div class="room">
 <div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas>
-<header><a class="btn" href="index.html" data-t>Home</a><div><h1 id="name" data-t>Tensors</h1><p id="sub"></p></div><select id="lang" aria-label="Language"></select></header>
+<header><div><h1 id="name" data-t>Tensors</h1><p id="sub"></p></div></header>
 <div class="foot"><label id="lopen"><span data-t>Spread layers</span> <input type="range" id="open" min="0" max="100" value="12"></label><button id="up" data-t>Layer +</button><button id="down" data-t>Layer −</button><button id="back" hidden></button><span id="say" aria-live="polite"></span></div></div>
 <aside>
 <section class="quest" id="quest"></section>
 <section id="card"></section>
-<section><h3 data-t>Families</h3><div class="keys" id="keys"></div></section>
-<section><h3 data-t>Open a model</h3><p class="note" data-t>A GGUF file from your computer; if it comes in parts, select all of them. Nothing is uploaded: the page reads only the header and the block you ask for.</p>
+<section><p class="lab" data-t>Families</p><div class="keys" id="keys"></div></section>
+<section><p class="lab" data-t>Open a model</p><p class="note" data-t>A GGUF file from your computer; if it comes in parts, select all of them. Nothing is uploaded: the page reads only the header and the block you ask for.</p>
 <div class="row"><button class="go" id="pick" data-t>Choose file</button><button id="demo" hidden data-t>Back to the example</button></div><input type="file" id="file" accept=".gguf" multiple hidden><p class="err" id="err" role="alert" hidden></p></section>
-<p class="note" data-t>The volume of each block is proportional to the bytes of the tensor in the file. The small cubes are tensors that would not be visible at this scale, so they are enlarged.</p>
+<details><summary data-t>Notes and limits</summary><p class="note" data-t>The volume of each block is proportional to the bytes of the tensor in the file. The small cubes are tensors that would not be visible at this scale, so they are enlarged.</p></details>
 </aside></div>
 <script src="data/tower.js"></script><script src="js/lang.js"></script><script src="js/g3d.js"></script><script src="js/gguf.js"></script><script src="js/credits.js"></script><script src="js/quest.js"></script><script src="js/tower.js"></script></body></html>

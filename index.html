@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Aero-by-AI"><title data-t>Inside a language model</title><link rel="stylesheet" href="style.css"></head>
-<body class="home"><main>
+<body class="home">
+<nav class="bar"><a class="brand" href="index.html"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="12" width="5" height="9" rx="1.5" fill="#5aa9ff"/><rect x="8.5" y="1" width="5" height="20" rx="1.5" fill="#6fe0b4"/><rect x="16" y="7" width="5" height="14" rx="1.5" fill="#ffa940"/></svg>Learn AI</a><div class="tabs"><a href="words.html" data-t>Words</a><a href="attention.html" data-t>Attention</a><a href="heads.html" data-t>Switch off a head</a><a href="tower.html" data-t>Tensors</a><a href="lens.html" data-t>Layer by layer reading</a></div><select id="lang" aria-label="Language"></select></nav>
+<main>
 <canvas id="cv" aria-hidden="true"></canvas>
-<header><h1 data-t>Inside a language model</h1><p data-t>Interactive tools for people who are going to work with LLMs. The example data was measured in real models.</p><select id="lang" aria-label="Language"></select></header>
+<header><h1 data-t>Inside a language model</h1><p data-t>Interactive tools for people who are going to work with LLMs. The example data was measured in real models.</p></header>
 <a class="door" id="d0" href="words.html"><h2 data-t>Words</h2><p data-t>About a thousand tokens of Qwen3-4B as vectors: which ones are close, and what comes out of a word sum.</p></a>
 <a class="door" id="d1" href="attention.html"><h2 data-t>Attention</h2><p data-t>The 160 heads of Qwen4-35B-A3B on one sentence: weights, causal mask and the matrix of each head.</p></a>
-<a class="door" id="d2" href="tower.html"><h2 data-t>Tensors</h2><p data-t>Layers, shapes and weights of a model. Opens a GGUF file from your computer.</p></a>
-<a class="door" id="d3" href="lens.html"><h2 data-t>Layer by layer reading</h2><p data-t>Which token would come out if Qwen4-35B-A3B stopped at each of its 40 layers.</p></a>
+<a class="door" id="d2" href="heads.html"><h2 data-t>Switch off a head</h2><p data-t>The answer of Qwen4-35B-A3B with and without each head of its last attention layer.</p></a>
+<a class="door" id="d3" href="tower.html"><h2 data-t>Tensors</h2><p data-t>Layers, shapes and weights of a model. Opens a GGUF file from your computer.</p></a>
+<a class="door" id="d4" href="lens.html"><h2 data-t>Layer by layer reading</h2><p data-t>Which token would come out if Qwen4-35B-A3B stopped at each of its 40 layers.</p></a>
 <p class="by"><span data-t>Made by</span> <a href="https://github.com/Aero-by-AI">Aero-by-AI</a> · <a href="https://github.com/Aero-by-AI/Didactic-AI-Tools-Learn-AI">GitHub</a> · MIT</p>
 </main><script src="js/lang.js"></script><script src="js/g3d.js"></script><script src="js/home.js"></script></body></html>

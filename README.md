@@ -10,14 +10,14 @@
 <a href="https://discord.gg/Xqzf6Md7jb"><img alt="chat on Discord" src="https://img.shields.io/badge/chat-Discord-5865f2?logo=discord&logoColor=white"></a>
 </p>
 
-Four interactive 3D pages for people who are starting to work with language models. They come loaded with data measured in real models, so you can explore right away, and two of them open a GGUF model from your own computer. Each page has short experiments: you look for something, find it, and read what it does and does not prove.
+Five interactive 3D pages for people who are starting to work with language models. They come loaded with data measured in real models, so you can explore right away, and two of them open a GGUF model from your own computer. Each page has short experiments: you look for something, find it, and read what it does and does not prove.
 
 <p align="center"><img src="docs/lens.png" alt="The layer by layer reading page: bars show the probability of each candidate token at each of the 40 layers" width="100%"></p>
 <p align="center"><sub>Which token would come out if the model stopped at each layer?</sub></p>
 
 **[Open it in the browser](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/)**, nothing to download.
 
-[Why](#why) · [Quick start](#quick-start) · [The four pages](#the-four-pages) · [Open your own model](#open-your-own-model) · [How it works](#how-it-works) · [Limits](#limits) · [Credits](#credits)
+[Why](#why) · [Quick start](#quick-start) · [The five pages](#the-five-pages) · [Open your own model](#open-your-own-model) · [How it works](#how-it-works) · [Limits](#limits) · [Credits](#credits)
 
 ## Why
 
@@ -40,7 +40,7 @@ That is all: no install, no server, no internet. You need a browser with WebGL2.
 
 The list at the top of every page changes the language. The example sentences and the model's tokens stay as they were measured. No native speaker has reviewed the translations yet: if something sounds wrong, open an issue or fix the text in `js/lang/`.
 
-## The four pages
+## The five pages
 
 ### Words
 
@@ -53,6 +53,12 @@ The list at the top of every page changes the language. The example sentences an
 <img src="docs/attention.png" alt="The attention page: lines between the tokens of a sentence, and a map of layers and heads" width="100%">
 
 The 160 attention heads of Qwen4-35B-A3B on one sentence. Click a token to see what it reads, and choose a head on the map. Experiments: causal mask, pronoun and antecedent, repeated token, relation between words, attention sink.
+
+### Switch off a head
+
+<img src="docs/heads.png" alt="The switch off a head page: the sentence, the 16 heads of one layer and the chance of each token of the answer, with one head off" width="100%">
+
+The answer of Qwen4-35B-A3B to one sentence, with and without each of the 16 heads of its last attention layer. Click a head to switch it off and compare the chance of every token of the answer. Experiments: same text with other numbers, the largest change, one head less and more certainty, same reading with opposite effect.
 
 ### Tensors
 
@@ -90,6 +96,7 @@ Plain HTML and JavaScript, with no library and no build step.
 
 - **Words:** rows of `token_embd.weight` of the Q4_K_M file of Qwen3-4B-Instruct-2507. The closeness is the cosine in all 2,560 dimensions, kept for every pair in steps of 1/127. The sums in the last experiment were checked against the whole vocabulary of 151,936 tokens.
 - **Attention:** the queries and keys of the 10 attention layers were captured in the running model, and the weights were recomputed from them.
+- **Switch off a head:** each of the 16 heads of layer 39 was switched off in the running model, one at a time, and the answer was generated again, always taking the most likely token. No weight was changed, and a second run with nothing off gave the same numbers.
 - **Tensors:** shape and type of every tensor of the Q4_K_M file of Qwen3-4B-Instruct-2507, plus one block of up to 24 × 24 weights per tensor.
 - **Layer by layer reading:** the state after each layer was saved for 2,700 passages. The linear maps were trained on 2,071 and tested on 629, with no document in common. The control is the same training on shuffled pairs.
 
@@ -98,7 +105,8 @@ Plain HTML and JavaScript, with no library and no build step.
 ## Limits
 
 - Words shows only the input table, where each token has one vector in any sentence. The words are mostly English, chosen by us, together with their close neighbors. The PCA map keeps 4.2% of the variation.
-- The Attention and Layer by layer pages show fixed examples. Typing a new sentence would mean running the model, and these pages do not do that.
+- The Attention, Switch off a head and Layer by layer pages show fixed examples. Typing a new sentence would mean running the model, and these pages do not do that.
+- Switch off a head shows one sentence and one layer, with one head off at a time.
 - Attention shows one sentence, in Portuguese. One sentence is not enough to say what a head does in general.
 - The scripts that captured the attention and the layer states are not in this repository: they depend on the engine that ran the model.
 - The IQ, Q2_K and Q3_K types are not decoded.
@@ -120,6 +128,7 @@ Created and maintained by [Aero-by-AI](https://github.com/Aero-by-AI).
 | t-SNE | [van der Maaten and Hinton, 2008](https://jmlr.org/papers/v9/vandermaaten08a.html) |
 | Logit lens | [nostalgebraist, 2020](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens) |
 | Tuned lens | [Belrose et al., 2023](https://arxiv.org/abs/2303.08112) |
+| Switching heads off | [Michel et al., 2019](https://arxiv.org/abs/1905.10650) |
 | Attention sink | [Xiao et al., 2023](https://arxiv.org/abs/2309.17453) |
 | Math passages | [MATH](https://github.com/hendrycks/math), Hendrycks et al. |
 | Code passages | Short excerpts of setuptools, Twisted, cloud-init, Pillow and PyYAML. See [NOTICE](NOTICE) |
@@ -138,6 +147,8 @@ Created and maintained by [Aero-by-AI](https://github.com/Aero-by-AI).
 
 ## Updates
 
+- **27 Dec 2026:** New look on every page: a top bar to move between the pages and a clearer side column.
+- **27 Dec 2026:** New page, Switch off a head: the answer with and without each head of one layer.
 - **27 Dec 2026:** New page, Words: the embedding table as a 3D cloud.
 - **27 Dec 2026:** 10 languages, an online version and the credits on every page.
 - **27 Dec 2026:** First public version.

@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Aero-by-AI"><title data-t>Attention</title><link rel="stylesheet" href="style.css"></head>
-<body data-page="attention"><div class="room">
+<body data-page="attention">
+<nav class="bar"><a class="brand" href="index.html"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="12" width="5" height="9" rx="1.5" fill="#5aa9ff"/><rect x="8.5" y="1" width="5" height="20" rx="1.5" fill="#6fe0b4"/><rect x="16" y="7" width="5" height="14" rx="1.5" fill="#ffa940"/></svg>Learn AI</a><div class="tabs"><a href="words.html" data-t>Words</a><a href="attention.html" aria-current="page" data-t>Attention</a><a href="heads.html" data-t>Switch off a head</a><a href="tower.html" data-t>Tensors</a><a href="lens.html" data-t>Layer by layer reading</a></div><select id="lang" aria-label="Language"></select></nav>
+<div class="room">
 <div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas>
-<header><a class="btn" href="index.html" data-t>Home</a><div><h1 data-t>Attention</h1><p data-t>Click a token to use it as the query. The lines come from the tokens it read; the thickness is the weight.</p></div><select id="lang" aria-label="Language"></select></header>
+<header><div><h1 data-t>Attention</h1><p data-t>Click a token to use it as the query. The lines come from the tokens it read; the thickness is the weight.</p></div></header>
 <div class="foot"><span id="say" aria-live="polite"></span></div></div>
 <aside>
 <section class="quest" id="quest"></section>
-<section><h3 data-t>Layer × head</h3><p class="note" id="scale"></p><div class="board" id="board"></div>
+<section><p class="lab" data-t>Layer × head</p><p class="note" id="scale"></p><div class="board" id="board"></div>
 <div class="nav"><button id="cu" data-t>Layer −</button><button id="cd" data-t>Layer +</button><button id="hl" data-t>Head −</button><button id="hr" data-t>Head +</button></div></section>
 <section><h3 id="mt"></h3><p class="note" data-t>Row: the token that queries. Column: the token that is read. The upper half is empty because of the causal mask. Click a row to choose the token.</p><canvas id="matrix" width="28" height="28"></canvas><div id="card"></div></section>
-<section><h3 data-t>The formula</h3><code class="f" data-t>weight = softmax(q · k / √d)   d = 256</code><p class="note" data-t>Each token produces a query (q) and a key (k). The product of the query of one token and the key of another becomes the weight; the weights of a row add up to 100%. What is read are the values (v), summed with these weights.</p></section>
-<p class="note" id="gloss"></p>
-<p class="note" data-t>Qwen4-35B-A3B: 10 attention layers with 16 heads; the other 30 layers are SSM. Weights recomputed from the queries and keys captured in the engine. An attention weight shows what was read; it does not prove an effect on the answer. For that you have to intervene, for example by switching the head off.</p>
+<section><p class="lab" data-t>The formula</p><code class="f" data-t>weight = softmax(q · k / √d)   d = 256</code><p class="note" data-t>Each token produces a query (q) and a key (k). The product of the query of one token and the key of another becomes the weight; the weights of a row add up to 100%. What is read are the values (v), summed with these weights.</p></section>
+<details><summary data-t>Notes and limits</summary><p class="note" id="gloss"></p>
+<p class="note" data-t>Qwen4-35B-A3B: 10 attention layers with 16 heads; the other 30 layers are SSM. Weights recomputed from the queries and keys captured in the engine. An attention weight shows what was read; it does not prove an effect on the answer. For that you have to intervene, for example by switching the head off.</p></details>
 </aside></div>
 <script src="data/attention.js"></script><script src="js/lang.js"></script><script src="js/g3d.js"></script><script src="js/credits.js"></script><script src="js/quest.js"></script><script src="js/attention.js"></script></body></html>
