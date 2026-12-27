@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-pt="Leitura por camada">Layer by layer reading</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="room">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Aero-by-AI"><title data-t>Layer by layer reading</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="lens"><div class="room">
 <div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas>
-<header><a class="btn" href="index.html" data-pt="Início">Home</a><div><h1 data-pt="Leitura por camada">Layer by layer reading</h1><p data-pt="Se o modelo parasse aqui, que token sairia? Cada faixa é um token candidato, cada posição é uma camada, e a altura é a probabilidade. Em âmbar, o token que o modelo de fato escolheu.">If the model stopped here, which token would come out? Each row is a candidate token, each position is a layer, and the height is the probability. In amber, the token the model did choose.</p></div><button id="lang"></button></header>
-<div class="foot"><label class="wide"><span id="ln"></span><input type="range" id="layer" min="0" max="39" aria-label="Layer" data-pt-label="Camada"></label><span id="say" aria-live="polite"></span></div></div>
+<header><a class="btn" href="index.html" data-t>Home</a><div><h1 data-t>Layer by layer reading</h1><p data-t>If the model stopped here, which token would come out? Each row is a candidate token, each position is a layer, and the height is the probability. In amber, the token the model did choose.</p></div><select id="lang" aria-label="Language"></select></header>
+<div class="foot"><label class="wide"><span id="ln"></span><input type="range" id="layer" min="0" max="39" aria-label="Layer" data-tl></label><span id="say" aria-live="polite"></span></div></div>
 <aside>
 <section class="quest" id="quest"></section>
-<section><h3 data-pt="Trecho">Passage</h3><select id="item" aria-label="Passage" data-pt-label="Trecho"></select><code class="f wrap" id="text"></code>
-<div class="keys" id="mode"><button data-m="direct" data-pt="Leitura direta">Direct reading</button><button data-m="fitted" data-pt="Leitura ajustada">Fitted reading</button></div><p class="note" id="mtext"></p><code class="f" id="calc"></code></section>
+<section><h3 data-t>Passage</h3><select id="item" aria-label="Passage" data-tl></select><code class="f wrap" id="text"></code>
+<div class="keys" id="mode"><button data-m="direct" data-t>Direct reading</button><button data-m="fitted" data-t>Fitted reading</button></div><p class="note" id="mtext"></p><code class="f" id="calc"></code></section>
 <section id="card"></section>
-<section><h3 data-pt="Acerto por camada">Accuracy per layer</h3><p class="note" data-pt="Quantas vezes o primeiro token lido é o que o modelo escolheu, em 629 trechos de teste. Clique para ir à camada.">How often the top token read is the one the model chose, in 629 test passages. Click to go to a layer.</p><div id="curve"></div><p class="note" id="stat"></p></section>
-<p class="note" data-pt="Qwen4-35B-A3B. A leitura ajustada foi treinada em 2.071 trechos e testada em outros 629, sem documento em comum. Ela erra 32% das vezes até na camada 39, onde a resposta com certeza está: não conseguir ler não prova que a informação falta. E conseguir ler não prova que o modelo a usa.">Qwen4-35B-A3B. The fitted reading was trained on 2,071 passages and tested on 629 others, with no document in common. It misses 32% of the time even at layer 39, where the answer certainly is: failing to read does not prove the information is missing. And being able to read it does not prove the model uses it.</p>
+<section><h3 data-t>Accuracy per layer</h3><p class="note" data-t>How often the top token read is the one the model chose, in 629 test passages. Click to go to a layer.</p><div id="curve"></div><p class="note" id="stat"></p></section>
+<p class="note" data-t>Qwen4-35B-A3B. The fitted reading was trained on 2,071 passages and tested on 629 others, with no document in common. It misses 32% of the time even at layer 39, where the answer certainly is: failing to read does not prove the information is missing. And being able to read it does not prove the model uses it.</p>
 </aside></div>
-<script src="data/layers.js"></script><script src="js/lang.js"></script><script src="js/g3d.js"></script><script src="js/quest.js"></script><script src="js/lens.js"></script></body></html>
+<script src="data/layers.js"></script><script src="js/lang.js"></script><script src="js/g3d.js"></script><script src="js/credits.js"></script><script src="js/quest.js"></script><script src="js/lens.js"></script></body></html>

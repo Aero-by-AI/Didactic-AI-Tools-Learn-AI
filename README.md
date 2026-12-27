@@ -3,7 +3,8 @@
 <p align="center">
 <img alt="no install" src="https://img.shields.io/badge/install-none-5fe08a">
 <img alt="runs in the browser, no GPU needed" src="https://img.shields.io/badge/runs%20in-the%20browser-3a7bd5">
-<img alt="languages: English and Portuguese" src="https://img.shields.io/badge/languages-English%20%7C%20Portugu%C3%AAs-f2a43a">
+<a href="#languages"><img alt="10 languages" src="https://img.shields.io/badge/languages-10-f2a43a"></a>
+<a href="https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/"><img alt="open it in the browser" src="https://img.shields.io/badge/open-online-5fe08a"></a>
 <img alt="models: GGUF" src="https://img.shields.io/badge/models-GGUF-5fe08a">
 <a href="https://www.paypal.com/donate?hosted_button_id=W2V4UD4SEXW6J"><img alt="donate with PayPal" src="https://img.shields.io/badge/donate-PayPal-0070ba?logo=paypal&logoColor=white"></a>
 <a href="https://discord.gg/Xqzf6Md7jb"><img alt="chat on Discord" src="https://img.shields.io/badge/chat-Discord-5865f2?logo=discord&logoColor=white"></a>
@@ -13,6 +14,8 @@ Three interactive 3D pages for people who are starting to work with language mod
 
 <p align="center"><img src="docs/lens.png" alt="The layer by layer reading page: bars show the probability of each candidate token at each of the 40 layers" width="100%"></p>
 <p align="center"><sub>Which token would come out if the model stopped at each layer?</sub></p>
+
+**[Open it in the browser](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/)**, nothing to download.
 
 [Why](#why) · [Quick start](#quick-start) · [The three pages](#the-three-pages) · [Open your own model](#open-your-own-model) · [How it works](#how-it-works) · [Limits](#limits) · [Credits](#credits)
 
@@ -24,12 +27,18 @@ Three interactive 3D pages for people who are starting to work with language mod
 
 ## Quick start
 
+Open **[the online version](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/)**. To have it on your computer:
+
 1. Download the project: **Code → Download ZIP**, then unzip it. Or `git clone https://github.com/Aero-by-AI/Didactic-AI-Tools-Learn-AI`.
 2. Open `index.html` in your browser.
 
-That is all: no install, no server, no internet. The button at the top switches between English and Portuguese. You need a browser with WebGL2.
+That is all: no install, no server, no internet. You need a browser with WebGL2.
 
-**Em português:** baixe o ZIP, descompacte, abra o `index.html` e clique em "Português" no alto da página.
+## Languages
+
+[English](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/?lang=en) · [中文](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/?lang=zh) · [हिन्दी](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/?lang=hi) · [Español](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/?lang=es) · [العربية](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/?lang=ar) · [Português](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/?lang=pt) · [Deutsch](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/?lang=de) · [Italiano](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/?lang=it) · [Български](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/?lang=bg) · [Hrvatski](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/?lang=hr)
+
+The list at the top of every page changes the language. The example sentences and the model's tokens stay as they were measured. No native speaker has reviewed the translations yet: if something sounds wrong, open an issue or fix the text in `js/lang/`.
 
 ## The three pages
 
@@ -64,7 +73,8 @@ Plain HTML and JavaScript, with no library and no build step.
 | `js/g3d.js` | A small WebGL2 engine: boxes, balls, shadow, orbit and picking |
 | `js/gguf.js` | The GGUF reader and the decoder of the quantized formats |
 | `js/quest.js` | The list of experiments |
-| `js/lang.js` | The two languages |
+| `js/lang.js`, `js/lang/` | The language list and one file of texts per language |
+| `js/credits.js` | Who made it, on every page |
 | `data/` | The measured data |
 | `tools/build_tower.py` | Makes `data/tower.js` from a GGUF. Needs numpy and the `gguf-py` folder of [llama.cpp](https://github.com/ggml-org/llama.cpp) |
 | `tests/index.html` | Open it in a browser to test the decoder |
@@ -117,6 +127,7 @@ Created and maintained by [Aero-by-AI](https://github.com/Aero-by-AI).
 
 ## Updates
 
+- **27 Dec 2026:** 10 languages, an online version and the credits on every page.
 - **27 Dec 2026:** First public version.
 
 ## Community

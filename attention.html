@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-pt="Atenção">Attention</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="room">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Aero-by-AI"><title data-t>Attention</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="attention"><div class="room">
 <div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas>
-<header><a class="btn" href="index.html" data-pt="Início">Home</a><div><h1 data-pt="Atenção">Attention</h1><p data-pt="Clique num token para usá-lo como consulta. As linhas vêm dos tokens que ele leu; a espessura é o peso.">Click a token to use it as the query. The lines come from the tokens it read; the thickness is the weight.</p></div><button id="lang"></button></header>
+<header><a class="btn" href="index.html" data-t>Home</a><div><h1 data-t>Attention</h1><p data-t>Click a token to use it as the query. The lines come from the tokens it read; the thickness is the weight.</p></div><select id="lang" aria-label="Language"></select></header>
 <div class="foot"><span id="say" aria-live="polite"></span></div></div>
 <aside>
 <section class="quest" id="quest"></section>
-<section><h3 data-pt="Camada × cabeça">Layer × head</h3><p class="note" id="scale"></p><div class="board" id="board"></div>
-<div class="nav"><button id="cu" data-pt="Camada −">Layer −</button><button id="cd" data-pt="Camada +">Layer +</button><button id="hl" data-pt="Cabeça −">Head −</button><button id="hr" data-pt="Cabeça +">Head +</button></div></section>
-<section><h3 id="mt"></h3><p class="note" data-pt="Linha: token que consulta. Coluna: token lido. A metade de cima é vazia por causa da máscara causal. Clique numa linha para escolher o token.">Row: the token that queries. Column: the token that is read. The upper half is empty because of the causal mask. Click a row to choose the token.</p><canvas id="matrix" width="28" height="28"></canvas><div id="card"></div></section>
-<section><h3 data-pt="A conta">The formula</h3><code class="f" data-pt="peso = softmax(q · k / √d)   d = 256">weight = softmax(q · k / √d)   d = 256</code><p class="note" data-pt="Cada token gera uma consulta (q) e uma chave (k). O produto entre a consulta de um token e a chave de outro vira o peso; os pesos de uma linha somam 100%. O que é lido são os valores (v), somados com esses pesos.">Each token produces a query (q) and a key (k). The product of the query of one token and the key of another becomes the weight; the weights of a row add up to 100%. What is read are the values (v), summed with these weights.</p></section>
+<section><h3 data-t>Layer × head</h3><p class="note" id="scale"></p><div class="board" id="board"></div>
+<div class="nav"><button id="cu" data-t>Layer −</button><button id="cd" data-t>Layer +</button><button id="hl" data-t>Head −</button><button id="hr" data-t>Head +</button></div></section>
+<section><h3 id="mt"></h3><p class="note" data-t>Row: the token that queries. Column: the token that is read. The upper half is empty because of the causal mask. Click a row to choose the token.</p><canvas id="matrix" width="28" height="28"></canvas><div id="card"></div></section>
+<section><h3 data-t>The formula</h3><code class="f" data-t>weight = softmax(q · k / √d)   d = 256</code><p class="note" data-t>Each token produces a query (q) and a key (k). The product of the query of one token and the key of another becomes the weight; the weights of a row add up to 100%. What is read are the values (v), summed with these weights.</p></section>
 <p class="note" id="gloss"></p>
-<p class="note" data-pt="Qwen4-35B-A3B, 10 camadas de atenção com 16 cabeças; as outras 30 camadas são SSM. Pesos recalculados com as consultas e chaves capturadas no motor. Peso de atenção mostra o que foi lido, não prova efeito na resposta: para isso é preciso intervir, por exemplo desligando a cabeça.">Qwen4-35B-A3B: 10 attention layers with 16 heads; the other 30 layers are SSM. Weights recomputed from the queries and keys captured in the engine. An attention weight shows what was read; it does not prove an effect on the answer. For that you have to intervene, for example by switching the head off.</p>
+<p class="note" data-t>Qwen4-35B-A3B: 10 attention layers with 16 heads; the other 30 layers are SSM. Weights recomputed from the queries and keys captured in the engine. An attention weight shows what was read; it does not prove an effect on the answer. For that you have to intervene, for example by switching the head off.</p>
 </aside></div>
-<script src="data/attention.js"></script><script src="js/lang.js"></script><script src="js/g3d.js"></script><script src="js/quest.js"></script><script src="js/attention.js"></script></body></html>
+<script src="data/attention.js"></script><script src="js/lang.js"></script><script src="js/g3d.js"></script><script src="js/credits.js"></script><script src="js/quest.js"></script><script src="js/attention.js"></script></body></html>
