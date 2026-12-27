@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tests</title><style>body{font:15px/1.6 monospace;background:#121212;color:#e8e6e1;padding:20px}.bad{color:#e0705a}</style></head>
+<body><h1>Tests</h1><p>The decoder is compared with the answers of the official gguf-py.</p><pre id="out"></pre>
+<p>Files of tests/data for the reader and for "Q versus K" on the Tensors page (choose several at once to read them all):</p><input type="file" id="f" multiple accept=".gguf"><pre id="read"></pre><button id="lang" hidden></button>
+<script src="../js/lang.js"></script><script src="../js/gguf.js"></script><script src="data/decode.js"></script><script>
+const line = (box, ok, t) => { const p = document.createElement('div'); p.className = ok ? '' : 'bad'; p.textContent = (ok ? 'ok    ' : 'FAIL  ') + t; document.getElementById(box).append(p); };
+for (const c of CASES) {
+  const o = GGUF.decode(c.type, new Uint8Array(c.bytes).buffer); let worst = 0, bad = o.length !== c.want.length ? 1 : 0;
+  c.want.forEach((x, i) => { if (Number.isFinite(x)) worst = Math.max(worst, Math.abs(x - o[i])); else if (!Object.is(x, o[i])) bad++; });
+  line('out', !bad && worst < 1e-6, c.type + ': ' + c.want.length + ' numbers, largest error ' + worst);
+}
+document.getElementById('f').onchange = async e => { for (const f of e.target.files) try { const m = await GGUF.open(f); let n = 0; for (const t of m.tensors) n += (await GGUF.numbers(t, 0, Math.min(32, t.n))).length; line('read', true, f.name + ': ' + m.tensors.length + ' tensors, ' + n + ' numbers read'); } catch (x) { line('read', false, f.name + ': ' + x.message); } };
+</script></body></html>
