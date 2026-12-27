@@ -17,23 +17,23 @@
     paint() {
       const b = this.box; b.textContent = '';
       const s = $('div', 'steps'); this.list.forEach((_, i) => s.append($('i', this.done.has(i) ? 'ok' : i === this.i ? 'now' : ''))); b.append(s);
-      s.setAttribute('role', 'img'); s.setAttribute('aria-label', this.done.size + L(' of ', ' de ') + this.list.length + L(' experiments done', ' experimentos feitos'));
+      s.setAttribute('role', 'img'); s.setAttribute('aria-label', TXT`${this.done.size} of ${this.list.length} experiments done.`);
       const m = this.now, r = $('div', 'row');
       if (!m) {
-        b.append($('h2', '', this.done.size === this.list.length ? L('All experiments done', 'Roteiro concluído') : L('End of the experiments', 'Fim do roteiro')), $('p', '', this.done.size + L(' of ', ' de ') + this.list.length + L(' experiments done.', ' experimentos feitos.')));
-        const a = $('button', '', L('Start again', 'Refazer o roteiro')); a.onclick = () => { this.done.clear(); this.i = 0; this.enter(); }; r.append(a); b.append(r); return;
+        b.append($('h2', '', this.done.size === this.list.length ? TXT`All experiments done` : TXT`End of the experiments`), $('p', '', TXT`${this.done.size} of ${this.list.length} experiments done.`));
+        const a = $('button', '', TXT`Start again`); a.onclick = () => { this.done.clear(); this.i = 0; this.enter(); }; r.append(a); b.append(r); return;
       }
-      b.append($('p', 'no', L('Experiment ', 'Experimento ') + (this.i + 1) + L(' of ', ' de ') + this.list.length), $('h2', '', m.title), $('p', '', typeof m.text === 'function' ? m.text() : m.text));
+      b.append($('p', 'no', TXT`Experiment ${this.i + 1} of ${this.list.length}`), $('h2', '', m.title), $('p', '', typeof m.text === 'function' ? m.text() : m.text));
       if (m.body && !this.solved) b.append(m.body(() => this.win()));
       if (this.solved) {
         const w = $('div', 'won'); w.setAttribute('role', 'status'); w.append($('p', '', m.won())); b.append(w);
-        const n = $('button', 'go', this.i + 1 < this.list.length ? L('Next', 'Próximo') : L('Finish', 'Concluir')); n.onclick = () => { this.i++; this.enter(); }; r.append(n);
+        const n = $('button', 'go', this.i + 1 < this.list.length ? TXT`Next` : TXT`Finish`); n.onclick = () => { this.i++; this.enter(); }; r.append(n);
       } else {
         if (m.tips) {
           for (const t of m.tips.slice(0, this.tips)) b.append($('p', 'hint', t));
-          if (this.tips < m.tips.length) { const h = $('button', '', this.tips ? L('Show the answer', 'Mostrar a cabeça ou peça') : L('Where to look', 'Onde procurar')); h.onclick = () => { this.tips++; this.paint(); this.change(); }; r.append(h); }
+          if (this.tips < m.tips.length) { const h = $('button', '', this.tips ? TXT`Show the answer` : TXT`Where to look`); h.onclick = () => { this.tips++; this.paint(); this.change(); }; r.append(h); }
         }
-        const p = $('button', '', L('Skip', 'Pular')); p.onclick = () => { this.i++; this.enter(); }; r.append(p);
+        const p = $('button', '', TXT`Skip`); p.onclick = () => { this.i++; this.enter(); }; r.append(p);
       }
       b.append(r);
     }

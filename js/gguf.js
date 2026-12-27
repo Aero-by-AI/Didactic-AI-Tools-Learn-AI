@@ -19,19 +19,19 @@
     const val = t => {
       if (t === 8) return str();
       if (t === 9) { const it = u32(), n = u64(); if (SZ[it]) { need(SZ[it] * n); if (n > 4096) p += SZ[it] * n; else { const list = []; for (let i = 0; i < n; i++) list.push(val(it)); return { count: n, list }; } } else for (let i = 0; i < n; i++) val(it); return { count: n }; }
-      if (!SZ[t]) throw new Error(L('This file has a field this page does not know.', 'Este arquivo tem um campo que esta página não conhece.'));
+      if (!SZ[t]) throw new Error(TXT`This file has a field this page does not know.`);
       need(SZ[t]); const q = p; p += SZ[t];
       return [() => d.getUint8(q), () => d.getInt8(q), () => d.getUint16(q, true), () => d.getInt16(q, true), () => d.getUint32(q, true), () => d.getInt32(q, true), () => d.getFloat32(q, true), () => !!d.getUint8(q), 0, 0, () => Number(d.getBigUint64(q, true)), () => Number(d.getBigInt64(q, true)), () => d.getFloat64(q, true)][t]();
     };
-    if (u32() !== 0x46554747) throw new Error(L('This file is not a GGUF.', 'Este arquivo não é um GGUF.'));
-    if (u32() < 2) throw new Error(L('This GGUF version is too old.', 'Este GGUF é de uma versão antiga demais.'));
+    if (u32() !== 0x46554747) throw new Error(TXT`This file is not a GGUF.`);
+    if (u32() < 2) throw new Error(TXT`This GGUF version is too old.`);
     const nt = u64(), nk = u64(), meta = {}, ts = [];
     for (let i = 0; i < nk; i++) { const k = str(); meta[k] = val(u32()); }
     for (let i = 0; i < nt; i++) { const name = str(), nd = u32(), dims = []; for (let j = 0; j < nd; j++) dims.push(u64()); ts.push({ name, dims, t: u32(), off: u64() }); }
     const al = meta['general.alignment'] || 32, base = Math.ceil(p / al) * al;
     const byOff = [...ts].sort((a, b) => a.off - b.off);
     byOff.forEach((t, i) => {
-      const k = T[t.t]; t.n = t.dims.reduce((a, b) => a * b, 1); t.type = k ? k[0] : L('type ' + t.t, 'tipo ' + t.t); t.pos = base + t.off;
+      const k = T[t.t]; t.n = t.dims.reduce((a, b) => a * b, 1); t.type = k ? k[0] : TXT`type ${t.t}`; t.pos = base + t.off;
       t.bytes = k ? t.n / k[1] * k[2] : (i + 1 < byOff.length ? base + byOff[i + 1].off : size) - t.pos;
     });
     return { meta, tensors: ts };
@@ -42,8 +42,8 @@
       try { const r = parse(buf, file.size); r.tensors.forEach(t => t.file = file); return r; }
       catch (e) {
         if (!(e instanceof RangeError)) throw e;
-        if (n >= file.size) throw new Error(L('The file seems to be incomplete.', 'O arquivo parece estar incompleto.'));
-        if (n > 5e8) throw new Error(L('The header of this file is too large for the browser.', 'O começo deste arquivo é grande demais para o navegador.'));
+        if (n >= file.size) throw new Error(TXT`The file seems to be incomplete.`);
+        if (n > 5e8) throw new Error(TXT`The header of this file is too large for the browser.`);
       }
     }
   }
@@ -75,7 +75,7 @@
           const lo = u[q + H * 64 + (c & 1) * 32 + w] >> (c > 1 ? 4 : 0) & 15, hi = u[q + 128 + H * 32 + w] >> (c * 2) & 3;
           out[o + j] = s * d.getInt8(q + 192 + (j >> 4)) * ((lo | hi << 4) - 32);
         }
-      } else throw new Error(L('type ' + type, 'tipo ' + type));
+      } else throw new Error(TXT`type ${type}`);
     }
     return out;
   }
@@ -83,7 +83,7 @@
   async function numbers(t, ini, n) {
     const [, e, b] = T[t.t], b0 = Math.floor(ini / e), b1 = Math.ceil((ini + n) / e);
     const buf = await t.file.slice(t.pos + b0 * b, t.pos + b1 * b).arrayBuffer();
-    if (buf.byteLength !== (b1 - b0) * b) throw new Error(L('The file seems to be incomplete.', 'O arquivo parece estar incompleto.'));
+    if (buf.byteLength !== (b1 - b0) * b) throw new Error(TXT`The file seems to be incomplete.`);
     return decode(t.type, buf).slice(ini - b0 * e, ini - b0 * e + n);
   }
   root.GGUF = { open, numbers, decode, readable: t => READ.includes(t.type) };
