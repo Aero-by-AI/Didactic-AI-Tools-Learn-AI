@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const { Stage, hex, mix } = G3D, $ = i => document.getElementById(i), SIDE = 6, TALL = 14;
-  const FAM = { attn: [TXT`Attention`, '#5a9fe0'], ffn: ['FFN', '#b9694a'], ssm: ['SSM', '#9a86c9'], emb: ['Embeddings', '#5f9a72'], norm: [TXT`Normalization`, '#c9c6bf'], other: [TXT`Other`, '#7d7a74'] };
+  const FAM = { attn: [TXT`Attention`, '#5aa9ff'], ffn: ['FFN', '#b9694a'], ssm: ['SSM', '#9a86c9'], emb: ['Embeddings', '#3fa987'], norm: [TXT`Normalization`, '#c9c6bf'], other: [TXT`Other`, '#7d7a74'] };
   const RGB = Object.fromEntries(Object.entries(FAM).map(([k, v]) => [k, hex(v[1])]));
   /* [name pattern, family, role, formula, what it does] */
   const ROLE = [
@@ -86,7 +86,7 @@
     return a;
   }
 
-  const st = new Stage($('cv'), { bg: '#121212', shadow: '#0c0c0c', cam: { yaw: .62, pitch: .42, dist: 34, target: [0, 7, 0] }, lim: { dist: [7, 90], pitch: [.05, 1.4] } });
+  const st = new Stage($('cv'), { bg: '#0a0d12', shadow: '#05070a', cam: { yaw: .62, pitch: .42, dist: 34, target: [0, 7, 0] }, lim: { dist: [7, 90], pitch: [.05, 1.4] } });
   const y0 = [], slide = [];
   function frame() {
     const g = $('open').value / 100 * 1.1, k = Math.max(1, 1.05 / ($('cv').clientWidth / $('cv').clientHeight));
@@ -163,11 +163,11 @@
     if (S.relief) $('say').textContent = id === null ? '' : (q => (q.one ? `[${q.c0 + id}]` : `[${q.r0 + Math.floor(id / q.C)}, ${q.c0 + id % q.C}]`) + ' = ' + say(q.v[id].toPrecision(3)))(S.relief);
     else if (id !== null) $('say').textContent = typeof id === 'number' ? M.floors[id].label : id.name;
   };
-  const dim = hex('#242424');
+  const dim = hex('#1c222d');
   st.run(t => {
     if (S.relief) {
       const q = S.relief; q.grow += (1 - q.grow) * (st.still ? 1 : .07);
-      const e = .34; for (let i = 0; i < q.v.length; i++) { const r = Math.floor(i / q.C), c = i % q.C, x = q.v[i] / q.top, h = .06 + Math.abs(x) * 3.4 * q.grow; st.add('box', [(c - q.C / 2 + .5) * e, h / 2, (r - q.R / 2 + .5) * e], [e * .9, h, e * .9], hov === i ? RGB.norm : mix(hex('#4a4a4a'), x > 0 ? hex('#f2a43a') : RGB.attn, Math.min(1, Math.abs(x) * 1.8)), { id: i }); }
+      const e = .34; for (let i = 0; i < q.v.length; i++) { const r = Math.floor(i / q.C), c = i % q.C, x = q.v[i] / q.top, h = .06 + Math.abs(x) * 3.4 * q.grow; st.add('box', [(c - q.C / 2 + .5) * e, h / 2, (r - q.R / 2 + .5) * e], [e * .9, h, e * .9], hov === i ? RGB.norm : mix(hex('#4a4a4a'), x > 0 ? hex('#ffa940') : RGB.attn, Math.min(1, Math.abs(x) * 1.8)), { id: i }); }
       return;
     }
     const g = $('open').value / 100 * 1.1; let y = 0;

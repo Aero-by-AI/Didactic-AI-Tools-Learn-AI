@@ -16,17 +16,17 @@
     win() { this.done.add(this.i); this.save(); this.paint(); this.change(); }
     paint() {
       const b = this.box; b.textContent = '';
-      const s = $('div', 'steps'); this.list.forEach((_, i) => s.append($('i', this.done.has(i) ? 'ok' : i === this.i ? 'now' : ''))); b.append(s);
+      const s = $('span', 'steps'); this.list.forEach((_, i) => s.append($('i', this.done.has(i) ? 'ok' : i === this.i ? 'now' : '', this.done.has(i) ? '\u2713' : i + 1)));
       s.setAttribute('role', 'img'); s.setAttribute('aria-label', TXT`${this.done.size} of ${this.list.length} experiments done.`);
-      const m = this.now, r = $('div', 'row');
+      const m = this.now, r = $('div', 'row'), lab = $('p', 'lab', m ? TXT`Experiment ${this.i + 1} of ${this.list.length}` : TXT`Experiments`); lab.append(s); b.append(lab);
       if (!m) {
         b.append($('h2', '', this.done.size === this.list.length ? TXT`All experiments done` : TXT`End of the experiments`), $('p', '', TXT`${this.done.size} of ${this.list.length} experiments done.`));
         const a = $('button', '', TXT`Start again`); a.onclick = () => { this.done.clear(); this.i = 0; this.enter(); }; r.append(a); b.append(r); return;
       }
-      b.append($('p', 'no', TXT`Experiment ${this.i + 1} of ${this.list.length}`), $('h2', '', m.title), $('p', '', typeof m.text === 'function' ? m.text() : m.text));
+      b.append($('h2', '', m.title), $('p', '', typeof m.text === 'function' ? m.text() : m.text));
       if (m.body && !this.solved) b.append(m.body(() => this.win()));
       if (this.solved) {
-        const w = $('div', 'won'); w.setAttribute('role', 'status'); w.append($('p', '', m.won())); b.append(w);
+        const w = $('div', 'won'); w.setAttribute('role', 'status'); const v = m.won(); if (Array.isArray(v)) w.append($('h3', '', v[0]), $('p', '', v[1])); else { const m2 = /^(.{12,}?[.!?\u3002\u0964\u061f])\s*(\S[^]*)$/.exec(v); if (m2 && !/\d$/.test(m2[1].slice(0, -1)) ) w.append($('h3', '', m2[1]), $('p', '', m2[2])); else w.append($('p', '', v)); } b.append(w);
         const n = $('button', 'go', this.i + 1 < this.list.length ? TXT`Next` : TXT`Finish`); n.onclick = () => { this.i++; this.enter(); }; r.append(n);
       } else {
         if (m.tips) {

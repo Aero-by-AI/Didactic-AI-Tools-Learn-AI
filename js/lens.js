@@ -2,7 +2,7 @@
   'use strict';
   const { Stage, hex, mix } = G3D, D = LAYERS, N = 40, $ = i => document.getElementById(i);
   const vis = w => w.replace(/\n/g, '⏎').replace(/\t/g, '⇥').replace(/ /g, '␣') || TXT`(empty)`;
-  const C = { amber: hex('#f2a43a'), blue: hex('#5a9fe0'), base: hex('#242424'), sel: hex('#e8e6e1') };
+  const C = { amber: hex('#ffa940'), blue: hex('#5aa9ff'), base: hex('#1c222d'), sel: hex('#e7eaf0') };
   const KIND = { answers: TXT`Short answer question`, everyday: TXT`Everyday text`, math: TXT`Math`, code: TXT`Code` };
   const S = { i: 0, l: 20, m: 'direct' };
   const it = () => D.items[S.i], hit = (x, m, l) => x[m][l][1] === 0;
@@ -36,7 +36,7 @@
       tips: [TXT`The interval of each layer is shown below the chart. Look between 18 and 26.`, TXT`Layer ${above}.`], won: () => TXT`Layer ${above}. But look at the size: the gain there is ${dec(((D.curve[above][0] - D.curve[0][0]) * 100).toFixed(1))} points. Significant is not the same as large. The accuracy only reaches half of its final value at layer ${D.curve.findIndex(c => c[0] >= D.curve[N - 1][0] / 2)}.` }
   ];
 
-  const st = new Stage($('cv'), { bg: '#121212', shadow: '#0c0c0c', cam: { yaw: .0, pitch: .72, dist: 34, target: [0, 1, 0] }, lim: { dist: [12, 70], pitch: [.12, 1.45] } });
+  const st = new Stage($('cv'), { bg: '#0a0d12', shadow: '#05070a', cam: { yaw: .0, pitch: .72, dist: 34, target: [0, 1, 0] }, lim: { dist: [12, 70], pitch: [.12, 1.45] } });
   const X = l => (l - 19.5) * .52, Z = r => (r - 2.5) * 2.05;
   function set(o) { const redo = o.i !== undefined || o.m; Object.assign(S, o); if (redo) setRows(); refresh(); quest.check(); }
   const cur = Array.from({ length: 6 }, () => new Float32Array(N));
@@ -45,10 +45,10 @@
     const w = 372, h = 190, left = 34, R = 8, T = 10, B = 24, x = l => left + l / (N - 1) * (w - left - R), y = v => T + (1 - v) * (h - T - B);
     const path = k => D.curve.map((c, l) => (l ? 'L' : 'M') + x(l).toFixed(1) + ' ' + y(c[k]).toFixed(1)).join('');
     const t = (a, b, s, f, e = 'start') => `<text x="${a}" y="${b}" fill="${f}" font-size="12" text-anchor="${e}">${s}</text>`;
-    $('curve').innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${TXT`Accuracy per layer of the two readings`}">` + [0, .5, 1].map(v => `<path d="M${left} ${y(v)}H${w - R}" stroke="#2c2c2c"/>` + t(left - 5, y(v) + 4, v * 100 + '%', '#a09d96', 'end')).join('') +
-      `<path d="M${left} ${y(D.curve[0][0])}H${w - R}" stroke="#a09d96" stroke-dasharray="3 4"/><path id="mk" stroke="#e8e6e1" stroke-width="1"/><path d="${path(1)}" fill="none" stroke="#f2a43a" stroke-width="2"/><path d="${path(0)}" fill="none" stroke="#5a9fe0" stroke-width="2"/>` +
-      D.curve.map((c, l) => c[2] === null ? '' : `<circle cx="${x(l)}" cy="${y(c[2])}" r="2" fill="#a09d96"/>`).join('') +
-      t(x(24), y(.42), TXT`fitted`, '#5a9fe0', 'end') + t(x(35.5), y(.86), TXT`direct`, '#f2a43a', 'end') + t(x(1), y(D.curve[0][0]) - 6, TXT`fitted at layer 0`, '#a09d96') + t(left, h - 6, TXT`layer 0`, '#a09d96') + t(w - R, h - 6, '39', '#a09d96', 'end') + '</svg>';
+    $('curve').innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${TXT`Accuracy per layer of the two readings`}">` + [0, .5, 1].map(v => `<path d="M${left} ${y(v)}H${w - R}" stroke="#242b38"/>` + t(left - 5, y(v) + 4, v * 100 + '%', '#8f98a8', 'end')).join('') +
+      `<path d="M${left} ${y(D.curve[0][0])}H${w - R}" stroke="#8f98a8" stroke-dasharray="3 4"/><path id="mk" stroke="#e7eaf0" stroke-width="1"/><path d="${path(1)}" fill="none" stroke="#ffa940" stroke-width="2"/><path d="${path(0)}" fill="none" stroke="#5aa9ff" stroke-width="2"/>` +
+      D.curve.map((c, l) => c[2] === null ? '' : `<circle cx="${x(l)}" cy="${y(c[2])}" r="2" fill="#8f98a8"/>`).join('') +
+      t(x(24), y(.42), TXT`fitted`, '#5aa9ff', 'end') + t(x(35.5), y(.86), TXT`direct`, '#ffa940', 'end') + t(x(1), y(D.curve[0][0]) - 6, TXT`fitted at layer 0`, '#8f98a8') + t(left, h - 6, TXT`layer 0`, '#8f98a8') + t(w - R, h - 6, '39', '#8f98a8', 'end') + '</svg>';
     const s = $('curve').firstChild; s.style.cursor = 'pointer'; s.onclick = e => { const b = s.getBoundingClientRect(); set({ l: Math.max(0, Math.min(N - 1, Math.round(((e.clientX - b.left) / b.width * w - left) / (w - left - R) * (N - 1)))) }); };
     curve.mark = () => $('mk').setAttribute('d', `M${x(S.l)} ${T}V${h - B}`);
   }

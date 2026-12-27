@@ -2,7 +2,7 @@
 (function () {
   const $ = id => document.getElementById(id), { Stage, hex, mix } = G3D, W = window.WORDS;
   const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), places = s => { const v = new Int16Array(bytes(s).buffer), o = []; for (let i = 0; i < v.length; i += 3) o.push([v[i] / 32767, v[i + 1] / 32767, v[i + 2] / 32767]); return o; };
-  const COLOR = ['#c9824f', '#5a9fe0', '#c76b8f', '#8f8bd8', '#5fb3a1', '#d0604f', '#a9a04a', '#c58ac0', '#6fae5e', '#7c93a8', '#4f9fb8', '#a3856a'].map(hex), AMBER = hex('#f2a43a'), BLUE = hex('#8fc1f0'), DARK = hex('#2a2a2a');
+  const COLOR = ['#c9824f', '#5aa9ff', '#c76b8f', '#8f8bd8', '#5fb3a1', '#d0604f', '#a9a04a', '#c58ac0', '#6fae5e', '#7c93a8', '#4f9fb8', '#a3856a'].map(hex), AMBER = hex('#ffa940'), BLUE = hex('#8cc4ff'), DARK = hex('#1c222d');
   const CAT = { animals: TXT`Animals`, places: TXT`Places`, colors: TXT`Colors`, numbers: TXT`Numbers`, people: TXT`People`, feelings: TXT`Feelings`, food: TXT`Food`, body: TXT`Body`, actions: TXT`Actions and size`, time: TXT`Time`, code: TXT`Code`, home: TXT`House, city and nature` };
   const vis = w => w.replace(/ /g, '␣'), num = x => dec((x < 0 ? '−' : '') + Math.abs(x).toFixed(2)), int = x => x.toLocaleString(LOCALE);
   const example = () => ({ demo: true, name: W.name, dim: W.dim, vocab: W.vocab, words: W.words, ids: W.ids, cat: W.cat, kept: W.kept, maps: { tsne: places(W.tsne), pca: places(W.pca) }, cos: new Int8Array(bytes(W.cos).buffer) });
@@ -20,7 +20,7 @@
   }
   const abc = () => ['a', 'b', 'c'].map(k => look($(k).value));
 
-  const st = new Stage($('cv'), { bg: '#121212', shadow: '#0d0d0d', floor: -10.5, cam: { yaw: .6, pitch: .28, dist: 31, target: [0, 0, 0] }, lim: { pitch: [-.2, 1.4], dist: [3, 60] } });
+  const st = new Stage($('cv'), { bg: '#0a0d12', shadow: '#05070a', floor: -10.5, cam: { yaw: .6, pitch: .28, dist: 31, target: [0, 0, 0] }, lim: { pitch: [-.2, 1.4], dist: [3, 60] } });
   const P3 = i => pos[i], spot = i => M.maps[S.map][i].map(x => x * R);
   function go(i) { S.i = i; if (i !== null) { S.seen.add(i); st.look({ target: spot(i), dist: S.map === 'tsne' ? 10 : 15 }); } else st.look({ target: [0, 0, 0], dist: st.w / st.h < 1 ? 42 : 31 }); paint(); if (quest) quest.check(); }
   function chart(m) { S.map = m; go(S.i); }
