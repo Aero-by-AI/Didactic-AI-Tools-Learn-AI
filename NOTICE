@@ -11,6 +11,10 @@ data/tower.js
   Small blocks of the weights of Qwen3-4B-Instruct-2507 (Qwen, Apache-2.0),
   from the GGUF file made by Unsloth. The blocks were rescaled to 16 bits.
 
+data/words.js
+  Closeness between tokens and 3D maps, computed from the embedding table of
+  Qwen3-4B-Instruct-2507 (Qwen, Apache-2.0), from the GGUF file made by Unsloth.
+
 data/layers.js
   Six passages of the MATH dataset (Hendrycks et al., MIT).
   Five passages of up to 260 characters of Python source code:

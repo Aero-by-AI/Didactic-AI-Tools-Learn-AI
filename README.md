@@ -10,18 +10,18 @@
 <a href="https://discord.gg/Xqzf6Md7jb"><img alt="chat on Discord" src="https://img.shields.io/badge/chat-Discord-5865f2?logo=discord&logoColor=white"></a>
 </p>
 
-Three interactive 3D pages for people who are starting to work with language models. They come loaded with data measured in real models, so you can explore right away, and one of them opens a GGUF model from your own computer. Each page has short experiments: you look for something, find it, and read what it does and does not prove.
+Four interactive 3D pages for people who are starting to work with language models. They come loaded with data measured in real models, so you can explore right away, and two of them open a GGUF model from your own computer. Each page has short experiments: you look for something, find it, and read what it does and does not prove.
 
 <p align="center"><img src="docs/lens.png" alt="The layer by layer reading page: bars show the probability of each candidate token at each of the 40 layers" width="100%"></p>
 <p align="center"><sub>Which token would come out if the model stopped at each layer?</sub></p>
 
 **[Open it in the browser](https://aero-by-ai.github.io/Didactic-AI-Tools-Learn-AI/)**, nothing to download.
 
-[Why](#why) · [Quick start](#quick-start) · [The three pages](#the-three-pages) · [Open your own model](#open-your-own-model) · [How it works](#how-it-works) · [Limits](#limits) · [Credits](#credits)
+[Why](#why) · [Quick start](#quick-start) · [The four pages](#the-four-pages) · [Open your own model](#open-your-own-model) · [How it works](#how-it-works) · [Limits](#limits) · [Credits](#credits)
 
 ## Why
 
-- **Real data, not drawings.** The attention weights, the tensors and the layer readings come from Qwen4-35B-A3B and Qwen3-4B.
+- **Real data, not drawings.** The word vectors, the attention weights, the tensors and the layer readings come from Qwen4-35B-A3B and Qwen3-4B.
 - **The real terms.** Head, query, key, GQA, residual stream, logit lens, with the formula and the tensor name in view. What you learn here is what you will find in papers and code.
 - **What a measurement does not prove.** An attention weight is not an effect, and a probe that is right at layer 0 says little about the model. The experiments show both.
 
@@ -40,7 +40,13 @@ That is all: no install, no server, no internet. You need a browser with WebGL2.
 
 The list at the top of every page changes the language. The example sentences and the model's tokens stay as they were measured. No native speaker has reviewed the translations yet: if something sounds wrong, open an issue or fix the text in `js/lang/`.
 
-## The three pages
+## The four pages
+
+### Words
+
+<img src="docs/words.png" alt="The words page: about a thousand tokens as a 3D cloud, colored by group" width="100%">
+
+1,160 tokens of Qwen3-4B as vectors, straight from the embedding table. Click one to see which tokens are really close to it, compare two 3D maps (t-SNE and PCA), and do sums such as king − man + woman. Experiments: one word with several tokens, across languages, the map is not the space, and what the famous sum really gives: over 30 sums the right word came first 0 times, and 15 times with the three words of the sum hidden.
 
 ### Attention
 
@@ -60,9 +66,9 @@ The token that would come out if Qwen4-35B-A3B stopped at each of its 40 layers,
 
 ## Open your own model
 
-On the Tensors page, use **Choose file** and pick a `.gguf` from your computer. For a model split into parts, select all of them. Nothing is uploaded: the page reads the header and the block you ask for, straight from your disk, so a large file opens without being loaded into memory.
+On the Words and Tensors pages, use **Choose file** and pick a `.gguf` from your computer. For a model split into parts, select all of them. Nothing is uploaded: the page reads the header and the parts it shows, straight from your disk, so a large file opens without being loaded into memory.
 
-The weights are shown for F32, F16, BF16, Q8_0, Q4_0, Q4_K, Q5_K and Q6_K. For other types you still see shape, type and size.
+The weights are shown for F32, F16, BF16, Q8_0, Q4_0, Q4_K, Q5_K and Q6_K. For other types the Tensors page still shows shape, type and size. The Words page looks for the same words in the vocabulary of your model and makes the maps in the browser, in about 10 to 20 seconds.
 
 ## How it works
 
@@ -77,10 +83,12 @@ Plain HTML and JavaScript, with no library and no build step.
 | `js/credits.js` | Who made it, on every page |
 | `data/` | The measured data |
 | `tools/build_tower.py` | Makes `data/tower.js` from a GGUF. Needs numpy and the `gguf-py` folder of [llama.cpp](https://github.com/ggml-org/llama.cpp) |
+| `tools/build_words.py` | Makes `data/words.js` from a GGUF, with the same needs |
 | `tests/index.html` | Open it in a browser to test the decoder |
 
 **Where the data comes from:**
 
+- **Words:** rows of `token_embd.weight` of the Q4_K_M file of Qwen3-4B-Instruct-2507. The closeness is the cosine in all 2,560 dimensions, kept for every pair in steps of 1/127. The sums in the last experiment were checked against the whole vocabulary of 151,936 tokens.
 - **Attention:** the queries and keys of the 10 attention layers were captured in the running model, and the weights were recomputed from them.
 - **Tensors:** shape and type of every tensor of the Q4_K_M file of Qwen3-4B-Instruct-2507, plus one block of up to 24 × 24 weights per tensor.
 - **Layer by layer reading:** the state after each layer was saved for 2,700 passages. The linear maps were trained on 2,071 and tested on 629, with no document in common. The control is the same training on shuffled pairs.
@@ -89,11 +97,12 @@ Plain HTML and JavaScript, with no library and no build step.
 
 ## Limits
 
+- Words shows only the input table, where each token has one vector in any sentence. The words are mostly English, chosen by us, together with their close neighbors. The PCA map keeps 4.2% of the variation.
 - The Attention and Layer by layer pages show fixed examples. Typing a new sentence would mean running the model, and these pages do not do that.
 - Attention shows one sentence, in Portuguese. One sentence is not enough to say what a head does in general.
 - The scripts that captured the attention and the layer states are not in this repository: they depend on the engine that ran the model.
 - The IQ, Q2_K and Q3_K types are not decoded.
-- **Not tested:** a BF16 file, a model split into parts, Safari and Firefox.
+- **Not tested:** a BF16 file, a model split into parts on the Tensors page, Safari and Firefox.
 
 ## Credits
 
@@ -107,6 +116,8 @@ Created and maintained by [Aero-by-AI](https://github.com/Aero-by-AI).
 | --- | --- |
 | The models | [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) and [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) by Qwen; the Q4_K_M file is by [Unsloth](https://huggingface.co/unsloth) |
 | The file format and the quantized types | [GGUF](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md), from ggml and llama.cpp |
+| Word sums | [Mikolov et al., 2013](https://aclanthology.org/N13-1090/); on hiding the input words, [Nissim et al., 2020](https://aclanthology.org/2020.cl-2.7/) |
+| t-SNE | [van der Maaten and Hinton, 2008](https://jmlr.org/papers/v9/vandermaaten08a.html) |
 | Logit lens | [nostalgebraist, 2020](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens) |
 | Tuned lens | [Belrose et al., 2023](https://arxiv.org/abs/2303.08112) |
 | Attention sink | [Xiao et al., 2023](https://arxiv.org/abs/2309.17453) |
@@ -127,6 +138,7 @@ Created and maintained by [Aero-by-AI](https://github.com/Aero-by-AI).
 
 ## Updates
 
+- **27 Dec 2026:** New page, Words: the embedding table as a 3D cloud.
 - **27 Dec 2026:** 10 languages, an online version and the credits on every page.
 - **27 Dec 2026:** First public version.
 

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Aero-by-AI"><title data-t>Words</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="words"><div class="room">
+<div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas>
+<header><a class="btn" href="index.html" data-t>Home</a><div><h1 data-t>Words</h1><p data-t>Before the first layer, each token becomes a vector: one row of the embedding table. Each ball is one of these rows. Click one to see which are really close to it.</p></div><select id="lang" aria-label="Language"></select></header>
+<div class="foot"><button id="all" data-t>Whole cloud</button><span id="say" aria-live="polite"></span></div></div>
+<aside>
+<section class="quest" id="quest"></section>
+<section><h3 data-t>Find a word</h3><input class="word" id="find" list="list" autocomplete="off" spellcheck="false" aria-label="Find a word" data-tl><datalist id="list"></datalist><p class="note" id="miss" role="status"></p></section>
+<section id="card"></section>
+<section><h3 data-t>Map</h3><div class="keys pickone" id="map"><button data-m="tsne">t-SNE</button><button data-m="pca">PCA</button></div><p class="note" id="mtext"></p></section>
+<section><h3 data-t>Word sum</h3><div class="sum"><input class="word" id="a" list="list" autocomplete="off" spellcheck="false" aria-label="First word" data-tl><b>−</b><input class="word" id="b" list="list" autocomplete="off" spellcheck="false" aria-label="Second word" data-tl><b>+</b><input class="word" id="c" list="list" autocomplete="off" spellcheck="false" aria-label="Third word" data-tl></div><label class="tick"><input type="checkbox" id="hide"> <span data-t>Hide the three words of the sum</span></label><div id="res"></div></section>
+<section><h3 data-t>Groups</h3><p class="note" data-t>The groups are ours, only to give color. The model does not have them.</p><div class="keys" id="cats"></div></section>
+<section><h3 data-t>Open a model</h3><p class="note" data-t>A GGUF file from your computer; if it comes in parts, select all of them. Nothing is uploaded: the page reads the header and the rows of these words.</p><div class="row"><button class="go" id="pick" data-t>Choose file</button><button id="demo" data-t hidden>Back to the example</button></div><input type="file" id="file" accept=".gguf" multiple hidden><p class="note" id="busy" role="status"></p></section>
+<p class="note" id="about"></p>
+</aside></div>
+<script src="data/words.js"></script><script src="js/lang.js"></script><script src="js/g3d.js"></script><script src="js/gguf.js"></script><script src="js/credits.js"></script><script src="js/quest.js"></script><script src="js/words.js"></script></body></html>
