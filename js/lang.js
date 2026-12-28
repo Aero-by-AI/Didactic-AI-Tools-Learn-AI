@@ -15,6 +15,7 @@
   const apply = () => {
     const h = document.documentElement; h.lang = l === 'zh' ? 'zh-CN' : l === 'pt' ? 'pt-BR' : l; h.classList.toggle('rtl', l === 'ar');
     for (const e of document.querySelectorAll('[data-t]')) { const k = e.textContent.trim(); e.textContent = dict[k] || k; }
+    for (const e of document.querySelectorAll('title[data-tt]')) { const k = e.dataset.tt; if (dict[k]) e.textContent = dict[k]; }
     for (const e of document.querySelectorAll('[data-tl]')) { const k = e.getAttribute('aria-label'); e.setAttribute('aria-label', dict[k] || k); }
   };
   window.I18N = d => { dict = d; apply(); };
