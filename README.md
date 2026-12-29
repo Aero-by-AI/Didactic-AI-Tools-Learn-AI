@@ -114,9 +114,9 @@ Plain HTML and JavaScript, with no library and no build step.
 
 ## Credits
 
-### Made by Aero-by-AI
+### Made by Josué Iñaki Pico (Aero-by-AI)
 
-Created and maintained by [Aero-by-AI](https://github.com/Aero-by-AI).
+Created and maintained by [Josué Iñaki Pico (Aero-by-AI)](https://github.com/Aero-by-AI).
 
 ### From others
 
@@ -133,7 +133,7 @@ Created and maintained by [Aero-by-AI](https://github.com/Aero-by-AI).
 | Math passages | [MATH](https://github.com/hendrycks/math), Hendrycks et al. |
 | Code passages | Short excerpts of setuptools, Twisted, cloud-init, Pillow and PyYAML. See [NOTICE](NOTICE) |
 
-## Other tools by Aero-by-AI
+## Other tools by Josué Iñaki Pico (Aero-by-AI)
 
 - [live-weights](https://github.com/Aero-by-AI/live-weights): edit the weights of a model while it is running.
 - [weight-shapes](https://github.com/Aero-by-AI/weight-shapes): see the weights of a model as shapes.
@@ -189,4 +189,4 @@ Send more than 0.01 USDT: smaller amounts may not be credited.
 
 ## License
 
-[MIT](LICENSE). Copyright (C) 2026 Aero-by-AI. The example data has excerpts of works by others, listed in [NOTICE](NOTICE).
+[MIT](LICENSE). Copyright (C) 2026 Josué Iñaki Pico (Aero-by-AI). The example data has excerpts of works by others, listed in [NOTICE](NOTICE).
