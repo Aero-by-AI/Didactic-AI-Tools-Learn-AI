@@ -1,6 +1,6 @@
 /* Who made it: the line under the title and the Credits box, the same on every page. */
 (function () {
-  const ME = ['Aero-by-AI', 'https://github.com/Aero-by-AI'], REPO = 'https://github.com/Aero-by-AI/Didactic-AI-Tools-Learn-AI';
+  const ME = ['Josué Iñaki Pico (Aero-by-AI)', 'https://github.com/Aero-by-AI'], REPO = 'https://github.com/Aero-by-AI/Didactic-AI-Tools-Learn-AI';
   const Q4 = ['Qwen4-35B-A3B, Qwen', 'https://huggingface.co/Qwen/Qwen4-35B-A3B'], GGUF = ['GGUF, ggml / llama.cpp', 'https://github.com/ggml-org/ggml/blob/master/docs/gguf.md'];
   const USED = {
     attention: { m: [Q4], r: [['Attention sink: Xiao et al., 2023', 'https://arxiv.org/abs/2309.17453']] },
